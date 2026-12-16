@@ -1,0 +1,642 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wisc - Software & Tech Solutions. We build scalable web, mobile, and enterprise systems that turn ideas into powerful digital products." />
+  <meta name="theme-color" content="#0a1020" />
+  <title>Wisc | Software & Tech Solutions</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0a1020',
+            panel: '#111a2e',
+            panel2: '#162038',
+            line: '#22314f',
+            accent: '#22d3ee',
+            accent2: '#3b82f6',
+            muted: '#94a3b8'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Cairo', 'sans-serif']
+          },
+          boxShadow: {
+            glow: '0 0 0 1px rgba(34,211,238,0.25), 0 12px 40px rgba(34,211,238,0.12)',
+            soft: '0 10px 40px rgba(0,0,0,0.25)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-ink text-slate-100 font-sans antialiased overflow-x-hidden">
+  <!-- Ambient background -->
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header id="site-header" class="site-header fixed top-0 inset-x-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="nav-inner flex items-center justify-between gap-4 h-20">
+        <a href="#home" class="flex items-center gap-3 shrink-0 group" aria-label="Wisc home">
+          <span class="logo-mark">
+            <svg viewBox="0 0 64 64" fill="none" class="w-10 h-10" aria-hidden="true">
+              <defs>
+                <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="#111a2e"/>
+              <path d="M14 20 L22 44 L32 26 L42 44 L50 20" stroke="url(#lg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="32" cy="36" r="2.5" fill="#22d3ee"/>
+            </svg>
+          </span>
+          <span class="text-2xl font-extrabold tracking-tight text-white">Wisc</span>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-1 nav-links">
+          <a class="nav-link" href="#home" data-i18n="nav.home">Home</a>
+          <a class="nav-link" href="#services" data-i18n="nav.services">Services</a>
+          <a class="nav-link" href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+          <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+          <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">
+            <span class="lang-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+              </svg>
+            </span>
+            <span id="lang-toggle-label">العربية</span>
+          </button>
+          <a href="#contact" class="btn-primary btn-sm" data-i18n="nav.cta">Start a Project</a>
+        </div>
+
+        <button id="mobile-menu-btn" class="lg:hidden mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="mobile-menu lg:hidden">
+        <div class="mobile-menu-inner">
+          <a class="mobile-nav-link" href="#home" data-i18n="nav.home">Home</a>
+          <a class="mobile-nav-link" href="#services" data-i18n="nav.services">Services</a>
+          <a class="mobile-nav-link" href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+          <a class="mobile-nav-link" href="#about" data-i18n="nav.about">About</a>
+          <a class="mobile-nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+          <div class="flex items-center gap-3 pt-4 mt-2 border-t border-line/60">
+            <button id="lang-toggle-mobile" class="lang-toggle flex-1 justify-center" type="button">
+              <span class="lang-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+                </svg>
+              </span>
+              <span id="lang-toggle-label-mobile">العربية</span>
+            </button>
+            <a href="#contact" class="btn-primary btn-sm flex-1 justify-center text-center mobile-nav-link" data-i18n="nav.cta">Start a Project</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="home" class="hero-section relative pt-32 pb-20 lg:pt-40 lg:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-10 items-center">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="hero.eyebrow">Software & Tech Solutions</span>
+          </p>
+          <h1 class="hero-title">
+            <span data-i18n="hero.title1">We build digital products</span>
+            <span class="text-gradient" data-i18n="hero.title2">that move your business forward.</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Wisc is a software and technology partner that turns ambitious ideas into scalable, high-performance web, mobile, and enterprise solutions — crafted with precision and built to last.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 mt-10">
+            <a href="#contact" class="btn-primary" data-i18n="hero.ctaPrimary">
+              Get a Quote
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#portfolio" class="btn-secondary" data-i18n="hero.ctaSecondary">
+              View Our Work
+            </a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-avatars" aria-hidden="true">
+              <span class="avatar" style="background:linear-gradient(135deg,#22d3ee,#3b82f6)">W</span>
+              <span class="avatar" style="background:linear-gradient(135deg,#818cf8,#6366f1)">S</span>
+              <span class="avatar" style="background:linear-gradient(135deg,#34d399,#22d3ee)">C</span>
+            </div>
+            <p class="trust-text" data-i18n="hero.trust">Trusted by businesses to deliver real results.</p>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="visual-frame">
+            <div class="visual-glow" aria-hidden="true"></div>
+            <!-- Dashboard mockup -->
+            <div class="mock-window">
+              <div class="mock-topbar">
+                <div class="mock-dots"><span></span><span></span><span></span></div>
+                <div class="mock-address">wisc.app/dashboard</div>
+                <div class="mock-pill" data-i18n="hero.mock.live">Live</div>
+              </div>
+              <div class="mock-body">
+                <div class="mock-sidebar">
+                  <div class="mock-brand-dot"></div>
+                  <div class="mock-side-item active"></div>
+                  <div class="mock-side-item"></div>
+                  <div class="mock-side-item"></div>
+                  <div class="mock-side-item"></div>
+                  <div class="mock-side-item"></div>
+                </div>
+                <div class="mock-main">
+                  <div class="mock-main-head">
+                    <div>
+                      <div class="mock-h" data-i18n="hero.mock.title">Project Overview</div>
+                      <div class="mock-sub" data-i18n="hero.mock.sub">Real-time performance insights</div>
+                    </div>
+                    <div class="mock-badge" data-i18n="hero.mock.badge">On Track</div>
+                  </div>
+                  <div class="mock-stats">
+                    <div class="mock-stat">
+                      <div class="mock-stat-label" data-i18n="hero.mock.stat1">Active Projects</div>
+                      <div class="mock-stat-value">24</div>
+                      <div class="mock-spark spark-a"></div>
+                    </div>
+                    <div class="mock-stat">
+                      <div class="mock-stat-label" data-i18n="hero.mock.stat2">Uptime</div>
+                      <div class="mock-stat-value cyan">99.9%</div>
+                      <div class="mock-spark spark-b"></div>
+                    </div>
+                    <div class="mock-stat">
+                      <div class="mock-stat-label" data-i18n="hero.mock.stat3">Delivery</div>
+                      <div class="mock-stat-value">2.4x</div>
+                      <div class="mock-spark spark-c"></div>
+                    </div>
+                  </div>
+                  <div class="mock-chart">
+                    <div class="mock-chart-head">
+                      <span data-i18n="hero.mock.chart">Growth & Performance</span>
+                      <span class="mock-chart-tag">+32%</span>
+                    </div>
+                    <svg viewBox="0 0 560 180" class="mock-chart-svg" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+                          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stop-color="#3b82f6"/>
+                          <stop offset="100%" stop-color="#22d3ee"/>
+                        </linearGradient>
+                      </defs>
+                      <g stroke="#1e2d45" stroke-width="1">
+                        <line x1="0" y1="30" x2="560" y2="30"/><line x1="0" y1="75" x2="560" y2="75"/>
+                        <line x1="0" y1="120" x2="560" y2="120"/><line x1="0" y1="165" x2="560" y2="165"/>
+                      </g>
+                      <polygon points="0,165 0,130 70,115 140,125 210,90 280,100 350,65 420,75 490,35 560,50 560,165" fill="url(#cg)"/>
+                      <polyline points="0,130 70,115 140,125 210,90 280,100 350,65 420,75 490,35 560,50" fill="none" stroke="url(#lg2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <g fill="#22d3ee">
+                        <circle cx="210" cy="90" r="4"/><circle cx="350" cy="65" r="4"/><circle cx="490" cy="35" r="5"/><circle cx="490" cy="35" r="9" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity="0.5"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="mock-list">
+                    <div class="mock-list-row">
+                      <span class="mock-dot green"></span>
+                      <span class="mock-list-name" data-i18n="hero.mock.row1">E-Commerce Platform</span>
+                      <span class="mock-list-bar"><span style="width:92%"></span></span>
+                      <span class="mock-list-pct">92%</span>
+                    </div>
+                    <div class="mock-list-row">
+                      <span class="mock-dot blue"></span>
+                      <span class="mock-list-name" data-i18n="hero.mock.row2">Mobile Application</span>
+                      <span class="mock-list-bar"><span style="width:78%" class="alt"></span></span>
+                      <span class="mock-list-pct">78%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- floating card -->
+            <div class="float-card float-card-a">
+              <div class="float-icon green">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <div class="float-title" data-i18n="hero.float1.title">Project Delivered</div>
+                <div class="float-sub" data-i18n="hero.float1.sub">On time, every time</div>
+              </div>
+            </div>
+            <div class="float-card float-card-b">
+              <div class="float-icon blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+              </div>
+              <div>
+                <div class="float-title" data-i18n="hero.float2.title">High Performance</div>
+                <div class="float-sub" data-i18n="hero.float2.sub">Built for scale</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#services" class="scroll-hint" aria-label="Scroll to services">
+      <span class="scroll-hint-mouse"><span class="scroll-hint-wheel"></span></span>
+      <span data-i18n="hero.scroll">Scroll</span>
+    </a>
+  </section>
+  <!-- ==================== SERVICES ==================== -->
+  <section id="services" class="section-pad relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="services.eyebrow">What we do</span></p>
+        <h2 class="section-title"><span data-i18n="services.title">Services built to </span><span class="text-gradient" data-i18n="services.titleAccent">power your growth.</span></h2>
+        <p class="section-lead" data-i18n="services.lead">From idea to launch and beyond, we deliver end-to-end technology solutions tailored to your business goals.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6 mt-14">
+        <article class="service-card reveal">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
+          </div>
+          <h3 class="service-title" data-i18n="services.s1.title">Web Development</h3>
+          <p class="service-desc" data-i18n="services.s1.desc">Fast, secure, and scalable websites and web apps built with modern technologies and best practices.</p>
+          <ul class="service-list">
+            <li data-i18n="services.s1.f1">Corporate & landing websites</li>
+            <li data-i18n="services.s1.f2">Web platforms & dashboards</li>
+            <li data-i18n="services.s1.f3">E-commerce solutions</li>
+          </ul>
+        </article>
+        <article class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/></svg>
+          </div>
+          <h3 class="service-title" data-i18n="services.s2.title">Mobile App Development</h3>
+          <p class="service-desc" data-i18n="services.s2.desc">Beautiful, high-performance mobile apps for iOS and Android that users love to use.</p>
+          <ul class="service-list">
+            <li data-i18n="services.s2.f1">iOS & Android apps</li>
+            <li data-i18n="services.s2.f2">Cross-platform solutions</li>
+            <li data-i18n="services.s2.f3">App launch & support</li>
+          </ul>
+        </article>
+        <article class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          </div>
+          <h3 class="service-title" data-i18n="services.s3.title">Custom Enterprise Systems</h3>
+          <p class="service-desc" data-i18n="services.s3.desc">Tailor-made systems that streamline operations, automate workflows, and connect your business.</p>
+          <ul class="service-list">
+            <li data-i18n="services.s3.f1">ERP & management systems</li>
+            <li data-i18n="services.s3.f2">Workflow automation</li>
+            <li data-i18n="services.s3.f3">Integrations & APIs</li>
+          </ul>
+        </article>
+        <article class="service-card reveal reveal-delay-3">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/><path d="M2 20h20"/></svg>
+          </div>
+          <h3 class="service-title" data-i18n="services.s4.title">UI/UX & Tech Consulting</h3>
+          <p class="service-desc" data-i18n="services.s4.desc">Human-centered design and strategic technical guidance that turn complexity into clarity.</p>
+          <ul class="service-list">
+            <li data-i18n="services.s4.f1">UI/UX research & design</li>
+            <li data-i18n="services.s4.f2">Technical architecture</li>
+            <li data-i18n="services.s4.f3">Cloud & scaling strategy</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PORTFOLIO ==================== -->
+  <section id="portfolio" class="section-pad relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-head section-head-row reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="portfolio.eyebrow">Our work</span></p>
+          <h2 class="section-title"><span data-i18n="portfolio.title">Projects that deliver </span><span class="text-gradient" data-i18n="portfolio.titleAccent">real impact.</span></h2>
+          <p class="section-lead" data-i18n="portfolio.lead">A selection of products we've crafted — from marketplaces to enterprise systems — built with care, performance, and scale in mind.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-filters reveal" id="portfolio-filters">
+        <button class="filter-btn active" data-filter="all" data-i18n="portfolio.filterAll">All Projects</button>
+        <button class="filter-btn" data-filter="web" data-i18n="portfolio.filterWeb">Web Platforms</button>
+        <button class="filter-btn" data-filter="system" data-i18n="portfolio.filterSystem">Enterprise Systems</button>
+      </div>
+
+      <div id="portfolio-grid" class="grid md:grid-cols-2 gap-8 mt-10">
+        <!-- Rendered by JS from portfolio data -->
+      </div>
+      <p id="portfolio-empty" class="portfolio-empty hidden" data-i18n="portfolio.empty">No projects found in this category.</p>
+      <p class="portfolio-source-note reveal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px; display:inline-block; margin-inline-end:6px; flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span data-i18n="portfolio.sourceNote">Project data is loaded from the local portfolio directories and manifest.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== WHY / STATS ==================== -->
+  <section id="about" class="section-pad relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div class="reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="about.eyebrow">Why choose Wisc</span></p>
+          <h2 class="section-title"><span data-i18n="about.title">A tech partner you can </span><span class="text-gradient" data-i18n="about.titleAccent">actually rely on.</span></h2>
+          <p class="section-lead mb-8" data-i18n="about.lead">We don't just write code — we solve real business problems. Our team combines engineering discipline with product thinking to deliver solutions that are fast, secure, and built to grow with you.</p>
+
+          <div class="strength-list">
+            <div class="strength-item">
+              <div class="strength-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+              <div>
+                <h3 class="strength-title" data-i18n="about.s1.title">Scalable Architecture</h3>
+                <p class="strength-desc" data-i18n="about.s1.desc">Solutions designed to handle growth — from MVP to enterprise scale.</p>
+              </div>
+            </div>
+            <div class="strength-item">
+              <div class="strength-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m13 2-2 2.5h-3L6 7l2.5 2v3L6 14.5 8 17h3l2 2.5 2-2.5h3l2-2.5-2.5-2.5v-3L20 7l-2-2.5h-3L13 2Z"/></svg>
+              </div>
+              <div>
+                <h3 class="strength-title" data-i18n="about.s2.title">Agile & Transparent Delivery</h3>
+                <p class="strength-desc" data-i18n="about.s2.desc">Clear communication, iterative progress, and no surprises along the way.</p>
+              </div>
+            </div>
+            <div class="strength-item">
+              <div class="strength-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-5"/></svg>
+              </div>
+              <div>
+                <h3 class="strength-title" data-i18n="about.s3.title">Quality & Long-term Support</h3>
+                <p class="strength-desc" data-i18n="about.s3.desc">Clean code, thorough testing, and reliable support after launch.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <div class="stats-panel">
+            <div class="stats-panel-head">
+              <span class="stats-panel-label" data-i18n="about.statsLabel">Wisc by the numbers</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-number" data-counter="20" data-suffix="+">0</div>
+                <div class="stat-label" data-i18n="about.stat1">Projects Delivered</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" data-counter="98" data-suffix="%">0</div>
+                <div class="stat-label" data-i18n="about.stat2">Client Satisfaction</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" data-counter="5" data-suffix="+">0</div>
+                <div class="stat-label" data-i18n="about.stat3">Years of Experience</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" data-counter="24" data-suffix="/7">0</div>
+                <div class="stat-label" data-i18n="about.stat4">Support & Commitment</div>
+              </div>
+            </div>
+            <div class="stats-note">
+              <span class="stats-note-dot"></span>
+              <span data-i18n="about.statsNote">Focused on quality, performance, and long-term partnerships.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT / CTA ==================== -->
+  <section id="contact" class="section-pad relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="contact-wrap reveal">
+        <div class="grid lg:grid-cols-2 gap-0">
+          <div class="contact-intro">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="contact.eyebrow">Let's work together</span></p>
+            <h2 class="section-title"><span data-i18n="contact.title">Ready to build something </span><span class="text-gradient" data-i18n="contact.titleAccent">great?</span></h2>
+            <p class="section-lead mb-10" data-i18n="contact.lead">Tell us about your idea, and we'll help you turn it into a reliable, beautiful digital product. Get a free consultation and a clear project roadmap.</p>
+
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg>
+                </div>
+                <div>
+                  <div class="contact-info-label" data-i18n="contact.emailLabel">Email</div>
+                  <a class="contact-info-value" href="mailto:hello@wisc.tech">hello@wisc.tech</a>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+                </div>
+                <div>
+                  <div class="contact-info-label" data-i18n="contact.phoneLabel">Phone / WhatsApp</div>
+                  <a class="contact-info-value" href="tel:+201000000000" dir="ltr">+20 100 000 0000</a>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="contact-info-label" data-i18n="contact.locationLabel">Location</div>
+                  <span class="contact-info-value" data-i18n="contact.locationValue">Cairo, Egypt — Working worldwide</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a class="social-btn" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.61 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 20.45h3.56V9H3.56v11.45Z"/></svg>
+              </a>
+              <a class="social-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+              </a>
+              <a class="social-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="name" class="form-label" data-i18n="contact.form.name">Full Name</label>
+                  <input id="name" name="name" type="text" class="form-input" data-i18n-placeholder="contact.form.namePh" placeholder="Your name" required />
+                </div>
+                <div class="form-field">
+                  <label for="email" class="form-label" data-i18n="contact.form.email">Email Address</label>
+                  <input id="email" name="email" type="email" class="form-input" data-i18n-placeholder="contact.form.emailPh" placeholder="you@example.com" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="service" class="form-label" data-i18n="contact.form.service">Service Needed</label>
+                <div class="select-wrap">
+                  <select id="service" name="service" class="form-input form-select" required>
+                    <option value="" data-i18n="contact.form.servicePh">Select a service</option>
+                    <option value="web" data-i18n="contact.form.optWeb">Web Development</option>
+                    <option value="mobile" data-i18n="contact.form.optMobile">Mobile App Development</option>
+                    <option value="enterprise" data-i18n="contact.form.optEnterprise">Custom Enterprise System</option>
+                    <option value="uiux" data-i18n="contact.form.optUiux">UI/UX & Tech Consulting</option>
+                    <option value="other" data-i18n="contact.form.optOther">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="message" class="form-label" data-i18n="contact.form.message">Project Details</label>
+                <textarea id="message" name="message" rows="5" class="form-input form-textarea" data-i18n-placeholder="contact.form.messagePh" placeholder="Tell us about your project, goals, and timeline..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full justify-center" id="contact-submit">
+                <span data-i18n="contact.form.submit">Send Message</span>
+                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="flex items-center gap-3 mb-5">
+            <span class="logo-mark">
+              <svg viewBox="0 0 64 64" fill="none" class="w-10 h-10" aria-hidden="true">
+                <defs>
+                  <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#22d3ee"/>
+                    <stop offset="100%" stop-color="#3b82f6"/>
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="16" fill="#111a2e"/>
+                <path d="M14 20 L22 44 L32 26 L42 44 L50 20" stroke="url(#lg2)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32" cy="36" r="2.5" fill="#22d3ee"/>
+              </svg>
+            </span>
+            <span class="text-2xl font-extrabold tracking-tight text-white">Wisc</span>
+          </a>
+          <p class="footer-about" data-i18n="footer.about">We build scalable software and digital experiences that help businesses grow, operate smarter, and stand out.</p>
+          <div class="footer-socials">
+            <a class="social-btn social-btn-sm" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.61 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 20.45h3.56V9H3.56v11.45Z"/></svg>
+            </a>
+            <a class="social-btn social-btn-sm" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+            </a>
+            <a class="social-btn social-btn-sm" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title" data-i18n="footer.links">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a href="#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title" data-i18n="footer.services">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services" data-i18n="services.s1.title">Web Development</a></li>
+            <li><a href="#services" data-i18n="services.s2.title">Mobile App Development</a></li>
+            <li><a href="#services" data-i18n="services.s3.title">Custom Enterprise Systems</a></li>
+            <li><a href="#services" data-i18n="services.s4.title">UI/UX & Tech Consulting</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title" data-i18n="footer.contactTitle">Get in touch</h4>
+          <ul class="footer-links footer-contact">
+            <li><a href="mailto:hello@wisc.tech">hello@wisc.tech</a></li>
+            <li><a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a></li>
+            <li><span data-i18n="contact.locationValue">Cairo, Egypt — Working worldwide</span></li>
+          </ul>
+          <button id="lang-toggle-footer" class="lang-toggle mt-5" type="button">
+            <span class="lang-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+              </svg>
+            </span>
+            <span id="lang-toggle-label-footer">العربية</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span id="footer-year"></span> Wisc. <span data-i18n="footer.rights">All rights reserved.</span></p>
+        <p class="footer-made" data-i18n="footer.made">Built with care for ambitious businesses.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT MODAL ==================== -->
+  <div id="project-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel" role="document">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-media">
+        <img id="modal-image" src="" alt="" class="modal-image" />
+      </div>
+      <div class="modal-body">
+        <p class="modal-type" id="modal-type"></p>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-block">
+          <h4 class="modal-block-title" data-i18n="modal.highlights">Key Highlights</h4>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
+        <div class="modal-block">
+          <h4 class="modal-block-title" data-i18n="modal.stack">Tech Stack</h4>
+          <div class="modal-tags" id="modal-tags"></div>
+        </div>
+        <div class="modal-meta" id="modal-source-wrap">
+          <span class="modal-meta-label" data-i18n="modal.source">Source:</span>
+          <span class="modal-meta-value" id="modal-source"></span>
+        </div>
+        <div class="modal-actions">
+          <a href="#contact" class="btn-primary" id="modal-cta" data-i18n="modal.cta">Build something like this</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
