@@ -15,6 +15,10 @@
       'nav.about': 'About',
       'nav.contact': 'Contact',
       'nav.cta': 'Start a Project',
+      'theme.light': 'Light',
+      'theme.dark': 'Dark',
+      'theme.toLight': 'Switch to light mode',
+      'theme.toDark': 'Switch to dark mode',
 
       'hero.eyebrow': 'Software & Tech Solutions',
       'hero.title1': 'We build digital products',
@@ -139,6 +143,10 @@
       'nav.about': 'لماذا Wisc',
       'nav.contact': 'تواصل معنا',
       'nav.cta': 'ابدأ مشروعك',
+      'theme.light': 'فاتح',
+      'theme.dark': 'داكن',
+      'theme.toLight': 'التبديل إلى الوضع الفاتح',
+      'theme.toDark': 'التبديل إلى الوضع الداكن',
 
       'hero.eyebrow': 'حلول برمجية وتقنية',
       'hero.title1': 'نبني منتجات رقمية',
@@ -261,6 +269,7 @@
 
   // -------------------- STATE --------------------
   let currentLang = localStorage.getItem('wisc-lang') || 'en';
+  let currentTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('wisc-theme') || 'dark';
   let portfolioProjects = Array.isArray(window.PORTFOLIO_PROJECTS) ? [...window.PORTFOLIO_PROJECTS] : [];
   let activeFilter = 'all';
 
@@ -274,6 +283,39 @@
 
   function getLocalized(project) {
     return project[currentLang] || project.en || {};
+  }
+
+  // -------------------- THEME --------------------
+  function applyTheme(theme, options = {}) {
+    currentTheme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    document.documentElement.style.colorScheme = currentTheme;
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', currentTheme === 'light' ? '#f8fafc' : '#0a1020');
+
+    // Update toggle buttons
+    const isLight = currentTheme === 'light';
+    const label = isLight ? t('theme.dark') : t('theme.light');
+    const aria = isLight ? t('theme.toDark') : t('theme.toLight');
+
+    $$('#theme-toggle, #theme-toggle-mobile').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute('aria-label', aria);
+      btn.setAttribute('title', aria);
+    });
+    const d1 = $('#theme-toggle-label');
+    const d2 = $('#theme-toggle-label-mobile');
+    if (d1) d1.textContent = label;
+    if (d2) d2.textContent = label;
+
+    if (options.persist !== false) {
+      try { localStorage.setItem('wisc-theme', currentTheme); } catch (_) {}
+    }
+  }
+
+  function toggleTheme() {
+    applyTheme(currentTheme === 'light' ? 'dark' : 'light');
   }
 
   // -------------------- I18N --------------------
@@ -336,6 +378,8 @@
 
     // Re-render portfolio to apply localized content
     renderPortfolio();
+    // Refresh theme toggle labels for current language
+    applyTheme(currentTheme, { persist: false });
   }
 
   function toggleLanguage() {
@@ -385,6 +429,12 @@
     ['#lang-toggle', '#lang-toggle-mobile', '#lang-toggle-footer'].forEach((sel) => {
       const el = $(sel);
       if (el) el.addEventListener('click', toggleLanguage);
+    });
+
+    // Theme toggles
+    ['#theme-toggle', '#theme-toggle-mobile'].forEach((sel) => {
+      const el = $(sel);
+      if (el) el.addEventListener('click', toggleTheme);
     });
 
     // Smooth anchor offset for fixed header
