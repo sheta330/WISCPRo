@@ -116,7 +116,7 @@
       'contact.form.messagePh': 'Tell us about your project, goals, and timeline...',
       'contact.form.submit': 'Send Message',
       'contact.form.sending': 'Opening your mail app...',
-      'contact.form.success': 'Your mail app should open now. If it didn’t, email us directly at hello@wisc.tech.',
+      'contact.form.success': 'Your mail app should open now. If it didn’t, email us directly at k.sheta33@gmail.com.',
       'contact.form.error': 'Please fill in all fields with a valid email address.',
 
       'footer.about': 'We build scalable software and digital experiences that help businesses grow, operate smarter, and stand out.',
@@ -240,7 +240,7 @@
       'contact.form.messagePh': 'أخبرنا عن مشروعك وأهدافك والجدول الزمني المتوقع...',
       'contact.form.submit': 'إرسال الرسالة',
       'contact.form.sending': 'جارٍ فتح تطبيق البريد...',
-      'contact.form.success': 'من المفترض أن يفتح تطبيق البريد الآن. إذا لم يفتح، راسلنا مباشرة على hello@wisc.tech.',
+      'contact.form.success': 'من المفترض أن يفتح تطبيق البريد الآن. إذا لم يفتح، راسلنا مباشرة على k.sheta33@gmail.com.',
       'contact.form.error': 'يرجى تعبئة جميع الحقول وإدخال بريد إلكتروني صحيح.',
 
       'footer.about': 'نبني برمجيات وتجارب رقمية قابلة للتوسع تساعد الشركات على النمو والعمل بذكاء والتميز.',
@@ -672,7 +672,7 @@
       }
 
       // Open mail client
-      window.location.href = `mailto:hello@wisc.tech?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:k.sheta33@gmail.com?subject=${subject}&body=${body}`;
 
       setTimeout(() => {
         if (feedback) {
